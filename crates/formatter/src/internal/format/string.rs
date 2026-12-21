@@ -24,6 +24,26 @@ where
     lowercase_bytes.leak()
 }
 
+/// Prints a cast operator such as `( String )` as `(string)`: the lexer keeps the
+/// whitespace and casing written inside the parentheses, neither of which is significant.
+pub(super) fn print_cast_keyword<'arena, A>(f: &FormatterState<'_, 'arena, A>, cast: &'arena [u8]) -> &'arena [u8]
+where
+    A: Arena,
+{
+    if !cast.iter().any(|byte| byte.is_ascii_whitespace()) {
+        return print_lowercase_keyword(f, cast);
+    }
+
+    let mut bytes = Vec::with_capacity_in(cast.len(), f.arena);
+    for &byte in cast {
+        if !byte.is_ascii_whitespace() {
+            bytes.push(byte.to_ascii_lowercase());
+        }
+    }
+
+    bytes.leak()
+}
+
 pub(super) fn print_uppercase_keyword<'arena, A>(
     f: &FormatterState<'_, 'arena, A>,
     keyword: &'arena [u8],
