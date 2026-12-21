@@ -3268,6 +3268,7 @@ test_case!(parameter_null_default_docblock_type);
 test_case!(parameter_null_default_php90, crate::framework::php_90_settings());
 test_case!(multilevel_inheritance_unbound_template_bound);
 test_case!(partial_union_method_call);
+test_case!(union_member_missing_method_reported_once, expected_issue_counts = [("non-existent-method", 2)]);
 test_case!(iterator_foreach_value_type);
 test_case!(inherited_too_wide_throw_type);
 test_case!(too_wide_closure_argument, expected_issue_counts = [("too-wide-throw-type", 2)]);
