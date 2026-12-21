@@ -54,6 +54,12 @@ pub struct Settings {
     /// This improves type inference but may increase memory usage. Defaults to `true`.
     pub memoize_properties: bool,
 
+    /// Remember the result of a method called without arguments until a call or an assignment may
+    /// change it, as for pure and mutation-free methods, for every method that returns a value.
+    /// After `null !== $query->getBegin()`, `$query->getBegin()` is then known not to be `null`.
+    /// Defaults to `false`.
+    pub memoize_method_calls: bool,
+
     /// Allow accessing array keys that may not be defined without reporting an issue. Defaults to `true`.
     pub allow_possibly_undefined_array_keys: bool,
 
@@ -443,6 +449,7 @@ impl Settings {
             find_overly_wide_throw_types: false,
             analyze_dead_code: false,
             memoize_properties: true,
+            memoize_method_calls: false,
             allow_possibly_undefined_array_keys: true,
             check_throws: false,
             check_dead_catch: false,

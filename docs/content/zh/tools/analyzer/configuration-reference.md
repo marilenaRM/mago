@@ -79,6 +79,7 @@ glob 匹配会遵循 `[source.glob]` 下的项目级设置,因此像 `literal-se
 | `find-overly-wide-throw-types` | `false` | 当文档中的 `@throws` 类型无法从函数或方法中逸出时发出警告。 |
 | `analyze-dead-code` | `false` | 分析看似不可达的代码。 |
 | `memoize-properties` | `true` | 跟踪字面量属性值以获得更精准的推断,代价是占用一些额外内存。 |
+| `memoize-method-calls` | `false` | 记住每个无参数且有返回值的方法调用的结果(不仅限于纯方法和无副作用方法),直到某个调用或赋值可能改变它。在 `null !== $query->getBegin()` 之后,`$query->getBegin()` 即被视为非 `null`。 |
 | `allow-possibly-undefined-array-keys` | `true` | **已弃用。**允许访问可能不存在的键,而不报告。设为 `false` 时仅对带有单个字面量键的 `array<K, V>` 读取发出警告,且不会将类型扩展为 `T\|null`。请改用 `strict-array-index-existence`。 |
 | `check-throws` | `false` | 报告未捕获且未使用 `@throws` 文档说明的异常。 |
 | `check-dead-catch` | `false` | 报告与 `try` 块中任何已知异常都不匹配的 `catch` 子句。需要启用 `check-throws`;未记录的代码仍可能抛出分析器无法发现的异常。 |

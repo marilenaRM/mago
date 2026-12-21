@@ -96,6 +96,7 @@ These flags toggle individual analyses. Defaults are tuned for everyday use; fli
 | `find-overly-wide-throw-types` | `false` | Warn when a documented `@throws` type cannot escape the function or method. |
 | `analyze-dead-code` | `false` | Analyse code that appears unreachable. |
 | `memoize-properties` | `true` | Track literal property values for sharper inference, at the cost of some memory. |
+| `memoize-method-calls` | `false` | Remember the result of every method called without arguments that returns a value, not only of pure and mutation-free methods, until a call or an assignment may change it. After `null !== $query->getBegin()`, `$query->getBegin()` is then known not to be `null`. |
 | `allow-possibly-undefined-array-keys` | `true` | **Deprecated.** Allow accessing keys that may be missing without flagging it. Setting this to `false` warns on `array<K, V>` reads with a single literal key but does not widen the type to `T\|null`. Use `strict-array-index-existence` instead. |
 | `check-throws` | `false` | Report unhandled exceptions that are not caught or documented with `@throws`. |
 | `check-dead-catch` | `false` | Report catch clauses that match no known exception from their `try` block. Requires `check-throws`; undocumented code may still throw exceptions the analyzer cannot see. |

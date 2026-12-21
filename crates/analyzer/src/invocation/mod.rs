@@ -457,6 +457,23 @@ impl<'ctx> InvocationTarget<'ctx> {
 
     /// Retrieves the return type of the invocation target, if known.
     #[inline]
+    /// Whether a call to this method made without arguments keeps its result until something
+    /// may change it: a pure or mutation-free method always does, and with
+    /// `memoize-method-calls` so does any other method that returns a value.
+    pub fn memoizes_result(&self, memoize_method_calls: bool) -> bool {
+        let InvocationTarget::FunctionLike { metadata, method_context: Some(_), .. } = self else {
+            return false;
+        };
+
+        if metadata.flags.suspends_fiber() {
+            return false;
+        }
+
+        metadata.flags.is_pure()
+            || metadata.flags.is_mutation_free()
+            || (memoize_method_calls && self.get_return_type().is_some_and(|t| !t.is_void() && !t.is_never()))
+    }
+
     pub fn get_return_type(&self) -> Option<&TUnion> {
         match self {
             InvocationTarget::Callable { signature, .. } => signature.get_return_type(),
