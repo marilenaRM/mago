@@ -1255,6 +1255,15 @@ generate_formatter_settings! {
     ///
     /// Default: false
     uppercase_literal_keyword: bool => "default_false",
+
+    /// Whether to print `else if` as `elseif`.
+    ///
+    /// An `else` whose body is a single braceless `if` is folded into the `elseif` chain.
+    /// Left as written when a comment sits between `else` and `if`, or when the nested `if`
+    /// uses the alternative (`:` … `endif;`) syntax.
+    ///
+    /// Default: false (enable for [PER-CS 5.1](https://www.php-fig.org/per/coding-style/#51-if-elseif-else))
+    prefer_elseif: bool => "default_false",
 }
 
 impl Default for FormatSettings {

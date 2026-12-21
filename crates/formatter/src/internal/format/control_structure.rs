@@ -2,6 +2,7 @@ use mago_allocator::Arena;
 use mago_allocator::vec::Vec;
 use mago_allocator::vec_in;
 use mago_span::HasSpan;
+use mago_span::Span;
 use mago_syntax::cst::Break;
 use mago_syntax::cst::Continue;
 use mago_syntax::cst::DoWhile;
@@ -23,6 +24,7 @@ use mago_syntax::cst::IfColonDelimitedBodyElseIfClause;
 use mago_syntax::cst::IfStatementBody;
 use mago_syntax::cst::IfStatementBodyElseClause;
 use mago_syntax::cst::IfStatementBodyElseIfClause;
+use mago_syntax::cst::Keyword;
 use mago_syntax::cst::Sequence;
 use mago_syntax::cst::Statement;
 use mago_syntax::cst::Switch;
@@ -78,7 +80,7 @@ where
     fn format(&'arena self, f: &mut FormatterState<'_, 'arena, A>) -> Document<'arena, A> {
         wrap!(f, self, IfBody, {
             match &self {
-                IfBody::Statement(b) => b.format(f),
+                IfBody::Statement(b) => fold_else_if(f, b).format(f),
                 IfBody::ColonDelimited(b) => b.format(f),
             }
         })
@@ -104,6 +106,59 @@ where
             Document::Group(Group::new(parts))
         })
     }
+}
+
+/// Folds `else if (...)` into the `elseif` chain of `body`, so that it is printed as `elseif (...)`.
+///
+/// Returns `body` unchanged when the setting is off, when the nested `if` uses the alternative
+/// syntax (it cannot join a braced chain), or when a comment sits between `else` and the
+/// condition (folding would have nowhere to print it).
+fn fold_else_if<'arena, A>(
+    f: &FormatterState<'_, 'arena, A>,
+    body: &'arena IfStatementBody<'arena>,
+) -> &'arena IfStatementBody<'arena>
+where
+    A: Arena,
+{
+    if !f.settings.prefer_elseif {
+        return body;
+    }
+
+    let Some(else_clause) = &body.else_clause else {
+        return body;
+    };
+
+    let Statement::If(nested) = else_clause.statement else {
+        return body;
+    };
+
+    let IfBody::Statement(nested_body) = &nested.body else {
+        return body;
+    };
+
+    if f.has_inner_comment(Span::between(else_clause.r#else.span, nested.left_parenthesis)) {
+        return body;
+    }
+
+    let nested_body = fold_else_if(f, nested_body);
+
+    let mut else_if_clauses =
+        Vec::with_capacity_in(body.else_if_clauses.len() + 1 + nested_body.else_if_clauses.len(), f.arena);
+    else_if_clauses.extend(body.else_if_clauses.iter().cloned());
+    else_if_clauses.push(IfStatementBodyElseIfClause {
+        elseif: Keyword { span: Span::between(else_clause.r#else.span, nested.r#if.span), value: b"elseif" },
+        left_parenthesis: nested.left_parenthesis,
+        condition: nested.condition,
+        right_parenthesis: nested.right_parenthesis,
+        statement: nested_body.statement,
+    });
+    else_if_clauses.extend(nested_body.else_if_clauses.iter().cloned());
+
+    f.arena.alloc(IfStatementBody {
+        statement: body.statement,
+        else_if_clauses: Sequence::new(else_if_clauses),
+        else_clause: nested_body.else_clause.clone(),
+    })
 }
 
 impl<'arena, A> Format<'arena, A> for IfStatementBodyElseClause<'arena>

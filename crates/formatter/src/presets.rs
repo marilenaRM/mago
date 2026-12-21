@@ -214,6 +214,7 @@ const DEFAULT_PRESET: FormatSettings = FormatSettings {
     separate_trait_use: true,
     indent_heredoc: true,
     uppercase_literal_keyword: false,
+    prefer_elseif: false,
 };
 
 /// The PSR-12 formatter preset.
