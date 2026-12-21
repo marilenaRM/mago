@@ -1337,8 +1337,13 @@ fn clear_object_property_narrowings<'ctx, 'arena, A>(
 {
     let metadata = invocation.target.get_function_like_metadata();
     let suspends_fiber = metadata.is_some_and(|metadata| metadata.flags.suspends_fiber());
+    let has_no_arguments = matches!(
+        invocation.arguments_source,
+        InvocationArgumentsSource::ArgumentList(arguments) if arguments.arguments.is_empty()
+    );
     let preserves_stable_method_results = metadata
-        .is_some_and(|metadata| (metadata.flags.is_pure() || metadata.flags.is_mutation_free()) && !suspends_fiber);
+        .is_some_and(|metadata| (metadata.flags.is_pure() || metadata.flags.is_mutation_free()) && !suspends_fiber)
+        || (has_no_arguments && invocation.target.memoizes_result(context.settings.memoize_method_calls));
     let preserves_property_narrowings = metadata.is_some_and(|metadata| {
         (metadata.flags.is_pure() || metadata.flags.is_mutation_free() || metadata.flags.is_external_mutation_free())
             && !suspends_fiber

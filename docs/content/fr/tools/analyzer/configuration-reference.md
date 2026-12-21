@@ -96,6 +96,7 @@ Ces indicateurs activent ou désactivent des analyses individuelles. Les valeurs
 | `find-overly-wide-throw-types` | `false` | Avertit lorsqu'un type `@throws` documenté ne peut pas s'échapper de la fonction ou de la méthode. |
 | `analyze-dead-code` | `false` | Analyse le code qui semble inaccessible. |
 | `memoize-properties` | `true` | Suit les valeurs littérales de propriété pour une inférence plus précise, au prix d'un peu de mémoire. |
+| `memoize-method-calls` | `false` | Mémorise le résultat de toute méthode appelée sans argument qui renvoie une valeur, et pas seulement des méthodes pures ou sans mutation, jusqu'à ce qu'un appel ou une affectation puisse le changer. Après `null !== $query->getBegin()`, `$query->getBegin()` est alors connu comme non `null`. |
 | `allow-possibly-undefined-array-keys` | `true` | **Déprécié.** Autorise l'accès aux clés qui peuvent manquer sans le signaler. Le passer à `false` signale uniquement les lectures de `array<K, V>` avec une clé littérale unique et n'élargit pas le type à `T\|null`. Préférez `strict-array-index-existence`. |
 | `check-throws` | `false` | Signale les exceptions non capturées qui ne sont ni interceptées ni documentées avec `@throws`. |
 | `check-dead-catch` | `false` | Signale les clauses `catch` qui ne correspondent à aucune exception connue du bloc `try`. Nécessite `check-throws` ; du code non documenté peut malgré tout lancer des exceptions invisibles pour l'analyseur. |

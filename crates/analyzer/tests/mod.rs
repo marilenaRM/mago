@@ -3428,6 +3428,24 @@ test_case!(switch_paradoxical_unreachable_case_detection);
 test_case!(issue_2650);
 test_case!(issue_2641);
 
+test_case!(
+    memoized_method_call_after_null_check,
+    {
+        let mut settings = default_test_settings();
+        settings.memoize_method_calls = true;
+        settings
+    },
+    expected_issue_counts = [("possible-method-access-on-null", 2)]
+);
+
+#[test]
+fn method_call_after_null_check_without_memoization() {
+    let content = include_bytes!("cases/memoized_method_call_after_null_check.php");
+    framework::TestCase::new("method_call_after_null_check_without_memoization", content)
+        .expect_issue_code_count("possible-method-access-on-null", 3)
+        .run();
+}
+
 #[test]
 fn issue_2641_strict_array_index_existence() {
     let mut settings = default_test_settings();
