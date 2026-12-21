@@ -195,7 +195,11 @@ where
             Document::String(b"(")
         ];
 
-        if let Some(trailing_comment) = f.print_trailing_comments(argument_list.left_parenthesis) {
+        // In an empty list, a comment after `(` is left to the dangling comments below, so that
+        // `foo( /* x */ )` and `foo(/* x */)` print the same way.
+        if !argument_list.arguments.is_empty()
+            && let Some(trailing_comment) = f.print_trailing_comments(argument_list.left_parenthesis)
+        {
             contents.push(trailing_comment);
             force_break = true;
         }
