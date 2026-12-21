@@ -195,6 +195,7 @@ where
 
     let resolved_selectors = resolve_member_selector(context, block_context, artifacts, selector, false)?;
     let mut method_names = Vec::new();
+    let mut missing_methods: Vec<(Word, Vec<Word>)> = Vec::new();
 
     for resolved_selector in resolved_selectors {
         if resolved_selector.is_dynamic() {
@@ -346,13 +347,14 @@ where
                                 } else if has_incomplete_hierarchy {
                                     result.encountered_mixed = true;
                                 } else {
-                                    report_non_existent_method(
-                                        context,
-                                        object.span(),
-                                        selector.span(),
-                                        classname,
-                                        method_name,
-                                    );
+                                    match missing_methods.iter_mut().find(|(name, _)| *name == method_name) {
+                                        Some((_, classnames)) => {
+                                            if !classnames.contains(&classname) {
+                                                classnames.push(classname);
+                                            }
+                                        }
+                                        None => missing_methods.push((method_name, vec![classname])),
+                                    }
 
                                     result.has_invalid_target = true;
                                 }
@@ -403,6 +405,10 @@ where
 
                 result.resolved_methods.extend(resolved_methods);
             }
+        }
+
+        for (method_name, classnames) in missing_methods {
+            report_non_existent_method_on_types(context, object.span(), selector.span(), &classnames, method_name);
         }
     } else {
         result.has_invalid_target = true;
@@ -1085,6 +1091,41 @@ pub(crate) fn report_non_existent_method<A>(
                 Annotation::secondary(obj_span).with_message(format!("This expression has type `{classname}`")),
             )
             .with_help(format!("Ensure the `{method_name}` method is defined in the `{classname}` class-like.")),
+    );
+}
+
+/// Reports a method that none of the listed members of a receiver's union declares, as one issue for the call.
+fn report_non_existent_method_on_types<A>(
+    context: &mut Context<'_, '_, A>,
+    obj_span: Span,
+    selector_span: Span,
+    classnames: &[Word],
+    method_name: Word,
+) where
+    A: Arena,
+{
+    let (first, last) = match classnames {
+        [] => return,
+        [classname] => return report_non_existent_method(context, obj_span, selector_span, *classname, method_name),
+        [first, .., last] => (*first, *last),
+    };
+
+    let method_name = display_method_name(context, first, method_name);
+    let listed = classnames[..classnames.len() - 1]
+        .iter()
+        .map(|&name| format!("`{}`", display_class_like_name(context, name)))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let listed = format!("{listed} and `{}`", display_class_like_name(context, last));
+
+    context.collector.report_with_code(
+        IssueCode::NonExistentMethod,
+        Issue::error(format!("Method `{method_name}` does not exist on types {listed}."))
+            .with_annotation(Annotation::primary(selector_span).with_message("This method selection is invalid"))
+            .with_annotation(Annotation::secondary(obj_span).with_message(format!("This expression can be {listed}")))
+            .with_help(format!(
+                "Ensure the `{method_name}` method is defined in each of {listed}, or narrow the type first."
+            )),
     );
 }
 
