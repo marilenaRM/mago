@@ -18,7 +18,7 @@ mago list-files
 
 ## 工具特定的列表
 
-每个工具(linter、格式化器、分析器、guard)都有自己的可选 `excludes`,会叠加在全局排除之上。因此不同工具处理的文件集不同。要查看某个工具的视角:
+每个工具(linter、格式化器、分析器、guard、duplicates)都有自己的可选 `excludes`,会叠加在全局排除之上。因此不同工具处理的文件集不同。要查看某个工具的视角:
 
 ```sh
 mago list-files --command linter
@@ -67,7 +67,7 @@ Usage: mago list-files [OPTIONS]
 
 | 参数 | 说明 |
 | :--- | :--- |
-| `--command <COMMAND>` | 应用某个工具的排除规则。可选值:`linter`、`formatter`、`analyzer`、`guard`。 |
+| `--command <COMMAND>` | 应用某个工具的排除规则。可选值:`linter`、`formatter`、`analyzer`、`guard`、`duplicates`。 |
 | `-0`, `--zero-terminate` | 用 NUL 而非换行符作为文件名终止符。 |
 | `-h`, `--help` | 打印帮助并退出。 |
 

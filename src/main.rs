@@ -21,6 +21,7 @@
 //! - `mago analyze`: Perform static analysis
 //! - `mago format`: Format PHP code
 //! - `mago guard`: Enforce architectural rules
+//! - `mago duplicates`: Find duplicated code
 //! - `mago cst`: Display the concrete syntax tree
 //! - `mago list-files`: List all files that would be processed
 //! - `mago self-update`: Update Mago to the latest version
@@ -314,6 +315,7 @@ pub fn run(main_start: Instant) -> Result<ExitCode, Error> {
         MagoCommand::Cst(cmd) => cmd.execute(configuration, arguments.colors),
         MagoCommand::Analyze(cmd) => cmd.execute(configuration, arguments.colors).map(|outcome| outcome.exit_code),
         MagoCommand::Guard(cmd) => cmd.execute(configuration, arguments.colors).map(|outcome| outcome.exit_code),
+        MagoCommand::Duplicates(cmd) => cmd.execute(configuration, arguments.colors).map(|outcome| outcome.exit_code),
         MagoCommand::InspectBaseline(cmd) => cmd.execute(configuration, arguments.colors),
         MagoCommand::GenerateCompletions(cmd) => cmd.execute(),
         MagoCommand::SelfUpdate(_) => {

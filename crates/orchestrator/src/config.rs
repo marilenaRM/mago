@@ -5,6 +5,7 @@
 
 use mago_analyzer::settings::Settings as AnalyzerSettings;
 use mago_database::GlobSettings;
+use mago_duplicates::settings::Settings as DuplicatesSettings;
 use mago_formatter::settings::FormatSettings;
 use mago_guard::settings::Settings as GuardSettings;
 use mago_linter::settings::Settings as LinterSettings;
@@ -115,6 +116,12 @@ pub struct OrchestratorConfiguration<'cfg> {
     /// Defines architectural layers and their allowed dependencies.
     /// See [`mago_guard::settings::Settings`] for available options.
     pub guard_settings: GuardSettings,
+
+    /// Settings for the search for duplicated code.
+    ///
+    /// Defines how long a piece of code has to be to count as a duplicate.
+    /// See [`mago_duplicates::settings::Settings`] for available options.
+    pub duplicates_settings: DuplicatesSettings,
 
     /// Settings for the code formatter.
     ///

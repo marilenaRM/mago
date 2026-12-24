@@ -21,7 +21,7 @@ nav-sections = [
 
 # Subsection order under specific parents. Anything missing falls to alpha.
 [nav-subsections]
-"Tools" = ["Linter", "Analyzer", "Formatter", "Guard"]
+"Tools" = ["Linter", "Analyzer", "Formatter", "Guard", "Duplicated Code"]
 "Extensions" = ["PHP SDK", "Linter", "Analyzer", "Development", "Reference"]
 
 [[languages]]

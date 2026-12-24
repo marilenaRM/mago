@@ -31,6 +31,7 @@
 //! - **`analyze`** ([`AnalyzeCommand`]): Perform static analysis
 //! - **`format`** ([`FormatCommand`]): Format PHP code
 //! - **`guard`** ([`GuardCommand`]): Enforce architectural rules
+//! - **`duplicates`** ([`DuplicatesCommand`]): Find duplicated code
 //! - **`inspect-baseline`** ([`InspectBaselineCommand`]): Visualize a baseline file
 //! - **`cst`** ([`CstCommand`]): Display the concrete syntax tree
 //! - **`self-update`** ([`SelfUpdateCommand`]): Update Mago to the latest version
@@ -60,6 +61,7 @@ use mago_php_version::PHPVersion;
 use crate::commands::analyze::AnalyzeCommand;
 use crate::commands::config::ConfigCommand;
 use crate::commands::cst::CstCommand;
+use crate::commands::duplicates::DuplicatesCommand;
 use crate::commands::extension::ExtensionCommand;
 use crate::commands::fix::FixCommand;
 use crate::commands::format::FormatCommand;
@@ -79,6 +81,7 @@ mod args;
 pub mod analyze;
 pub mod config;
 pub mod cst;
+pub mod duplicates;
 pub mod extension;
 pub mod fix;
 pub mod format;
@@ -230,6 +233,15 @@ pub enum MagoCommand {
     /// **Usage**: `mago guard [OPTIONS]`
     #[command(name = "guard")]
     Guard(GuardCommand),
+
+    /// Find code that appears more than once.
+    ///
+    /// Compares the files token by token and reports each piece of duplicated code with
+    /// all of its copies, whatever their comments and formatting.
+    ///
+    /// **Usage**: `mago duplicates [OPTIONS]`
+    #[command(name = "duplicates")]
+    Duplicates(DuplicatesCommand),
 
     /// Inspect and visualize a baseline file.
     ///

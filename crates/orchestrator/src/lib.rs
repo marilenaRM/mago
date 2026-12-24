@@ -21,6 +21,7 @@
 //! - [`LintService`]: Runs linting rules on PHP code
 //! - [`AnalysisService`]: Performs static analysis
 //! - [`GuardService`]: Enforces architectural rules
+//! - [`DuplicatesService`]: Finds duplicated code
 //! - [`FormatService`]: Formats PHP code
 //!
 //! # Workflow
@@ -55,6 +56,7 @@ use mago_database::loader::DatabaseLoader;
 use mago_guard::SymbolTable;
 
 use crate::service::analysis::AnalysisService;
+use crate::service::duplicates::DuplicatesService;
 use crate::service::format::FileFormatStatus;
 use crate::service::format::FormatService;
 use crate::service::guard::GuardService;
@@ -340,6 +342,21 @@ impl<'cfg> Orchestrator<'cfg> {
             symbols,
             self.config.guard_settings.clone(),
             self.config.parser_settings,
+            self.config.use_progress_bars,
+        )
+    }
+
+    /// Creates a service that finds duplicated code with the current configuration.
+    ///
+    /// # Arguments
+    ///
+    /// * `database` - A read-only database handle containing the PHP files to compare
+    #[must_use]
+    pub const fn get_duplicates_service(&self, database: ReadDatabase) -> DuplicatesService {
+        DuplicatesService::new(
+            database,
+            self.config.duplicates_settings,
+            self.config.parser_settings.lexer,
             self.config.use_progress_bars,
         )
     }

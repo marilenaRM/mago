@@ -297,12 +297,17 @@ enum ConfiguredBaseline {
     Ambiguous(Vec<PathBuf>),
 }
 
-/// Collects the distinct baselines configured across the analyzer, linter, and guard sections.
+/// Collects the distinct baselines configured across the analyzer, linter, guard, and duplicates sections.
 ///
 /// No section takes precedence over another: a single distinct path is used, but several
 /// different paths are reported as ambiguous so the user picks one explicitly.
 fn resolve_configured_baseline(configuration: &Configuration) -> ConfiguredBaseline {
-    let candidates = [&configuration.analyzer.baseline, &configuration.linter.baseline, &configuration.guard.baseline];
+    let candidates = [
+        &configuration.analyzer.baseline,
+        &configuration.linter.baseline,
+        &configuration.guard.baseline,
+        &configuration.duplicates.baseline,
+    ];
 
     let mut distinct: Vec<PathBuf> = Vec::new();
     for path in candidates.into_iter().flatten() {

@@ -101,6 +101,7 @@ use serde::de::IgnoredAny;
 use serde_json::Value;
 
 use crate::config::analyzer::AnalyzerConfiguration;
+use crate::config::duplicates::DuplicatesConfiguration;
 use crate::config::extension::ExtensionHostConfiguration;
 use crate::config::formatter::FormatterConfiguration;
 use crate::config::guard::GuardConfiguration;
@@ -113,6 +114,7 @@ use crate::error::Error;
 use crate::version_check::VersionDriftFailLevel;
 
 pub mod analyzer;
+pub mod duplicates;
 pub mod extension;
 pub mod formatter;
 pub mod guard;
@@ -343,6 +345,13 @@ pub struct Configuration {
     /// if not specified in the config file.
     #[serde(default)]
     pub guard: GuardConfiguration,
+
+    /// Settings for the search for duplicated code.
+    ///
+    /// Defines how long a piece of code has to be to count as a duplicate. Defaults to
+    /// phpcpd's limits if not specified in the config file.
+    #[serde(default)]
+    pub duplicates: DuplicatesConfiguration,
 
     /// Editor URL template for OSC 8 terminal hyperlinks on file paths in diagnostics.
     ///
@@ -610,6 +619,7 @@ impl Configuration {
     /// - **formatter**: Default formatter configuration
     /// - **analyzer**: Default analyzer configuration
     /// - **guard**: Default guard configuration
+    /// - **duplicates**: Default duplicates configuration
     ///
     /// This method is primarily used as the starting point for configuration loading,
     /// with values subsequently overridden by config files and environment variables.
@@ -642,6 +652,7 @@ impl Configuration {
             twig: None,
             analyzer: AnalyzerConfiguration::default(),
             guard: GuardConfiguration::default(),
+            duplicates: DuplicatesConfiguration::default(),
             editor_url: None,
             config_file: None,
             config_file_is_explicit: false,
@@ -671,6 +682,7 @@ impl Configuration {
             "formatter": self.formatter.to_value(),
             "analyzer": self.analyzer,
             "guard": self.guard,
+            "duplicates": self.duplicates,
         });
 
         if let Some(twig) = &self.twig {
@@ -791,6 +803,12 @@ impl Configuration {
             let resolved = if b.is_relative() { self.source.workspace.join(&b) } else { b };
             tracing::debug!("Guard baseline configuration from {}.", resolved.display());
             self.guard.baseline = Some(resolved);
+        }
+
+        if let Some(b) = self.duplicates.baseline.take() {
+            let resolved = if b.is_relative() { self.source.workspace.join(&b) } else { b };
+            tracing::debug!("Duplicates baseline configuration from {}.", resolved.display());
+            self.duplicates.baseline = Some(resolved);
         }
 
         Ok(())

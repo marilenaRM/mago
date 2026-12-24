@@ -357,6 +357,7 @@ export MAGO_EDITOR_URL="vscode://file/%rel_file%:%line%:%column%"
 - [格式化器](/tools/formatter/configuration-reference/)
 - [分析器](/tools/analyzer/configuration-reference/)
 - [Guard](/tools/guard/configuration-reference/)
+- [重复代码](/tools/duplicates/)
 
 ## 检视合并后的配置
 

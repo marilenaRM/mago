@@ -357,6 +357,7 @@ Chaque outil a sa propre page de référence couvrant ses options :
 - [Formateur](/tools/formatter/configuration-reference/)
 - [Analyseur](/tools/analyzer/configuration-reference/)
 - [Guard](/tools/guard/configuration-reference/)
+- [Code dupliqué](/tools/duplicates/)
 
 ## Inspecter la configuration fusionnée
 

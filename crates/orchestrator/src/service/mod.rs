@@ -9,6 +9,7 @@
 //! - [`analysis::AnalysisService`]: Static analysis with type checking and control flow
 //! - [`format::FormatService`]: Code formatting to ensure consistent style
 //! - [`guard::GuardService`]: Architectural rule enforcement
+//! - [`duplicates::DuplicatesService`]: Duplicated code detection
 //! - [`lint::LintService`]: Linting for code quality and best practices
 //!
 //! # Architecture
@@ -31,6 +32,7 @@ mod pipeline;
 mod telemetry;
 
 pub mod analysis;
+pub mod duplicates;
 pub mod format;
 pub mod guard;
 pub mod incremental_analysis;

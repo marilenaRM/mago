@@ -32,6 +32,7 @@ mago-codex = { workspace = true }
 mago-collector = { workspace = true }
 mago-analyzer = { workspace = true }
 mago-guard = { workspace = true }
+mago-duplicates = { workspace = true }
 foldhash = { workspace = true }
 tracing = { workspace = true }
 indicatif = { workspace = true }

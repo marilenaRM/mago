@@ -18,7 +18,7 @@ This prints files from `[source].paths`, your project's own source code. Files f
 
 ## Tool-specific lists
 
-Each tool (linter, formatter, analyzer, guard) has its own optional `excludes` that adds to the global one. Different tools therefore process different file sets. To see one tool's view:
+Each tool (linter, formatter, analyzer, guard, duplicates) has its own optional `excludes` that adds to the global one. Different tools therefore process different file sets. To see one tool's view:
 
 ```sh
 mago list-files --command linter
@@ -67,7 +67,7 @@ Usage: mago list-files [OPTIONS]
 
 | Flag | Description |
 | :--- | :--- |
-| `--command <COMMAND>` | Apply a tool's exclude rules. Values: `linter`, `formatter`, `analyzer`, `guard`. |
+| `--command <COMMAND>` | Apply a tool's exclude rules. Values: `linter`, `formatter`, `analyzer`, `guard`, `duplicates`. |
 | `-0`, `--zero-terminate` | Terminate filenames with NUL instead of newline. |
 | `-h`, `--help` | Print help and exit. |
 
