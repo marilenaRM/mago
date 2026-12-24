@@ -1364,6 +1364,7 @@ dependencies = [
  "mago-codex",
  "mago-composer",
  "mago-database",
+ "mago-duplicates",
  "mago-extension",
  "mago-formatter",
  "mago-guard",
@@ -1563,6 +1564,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mago-duplicates"
+version = "1.68.0"
+dependencies = [
+ "foldhash",
+ "indoc",
+ "mago-database",
+ "mago-reporting",
+ "mago-span",
+ "mago-syntax",
+ "mago-syntax-core",
+ "schemars",
+ "serde",
+]
+
+[[package]]
 name = "mago-extension"
 version = "1.68.0"
 dependencies = [
@@ -1728,6 +1744,7 @@ dependencies = [
  "mago-codex",
  "mago-collector",
  "mago-database",
+ "mago-duplicates",
  "mago-formatter",
  "mago-guard",
  "mago-linter",

@@ -46,6 +46,7 @@ Les outils principaux :
 | :--- | :--- |
 | [`mago analyze`](/tools/analyzer/command-reference/) | Analyse statique : erreurs de type, bugs de logique. |
 | [`mago cst`](/guide/inspecting-the-cst/) | Affiche l'CST d'un fichier PHP. |
+| [`mago duplicates`](/tools/duplicates/) | Trouve le code dupliqué. |
 | [`mago fix`](#mago-fix) | Applique les corrections des quatre outils jusqu'à ce qu'aucun changement ne reste possible. |
 | [`mago format`](/tools/formatter/command-reference/) | Formate les fichiers PHP. |
 | [`mago guard`](/tools/guard/command-reference/) | Applique les règles et frontières architecturales. |

@@ -18,7 +18,7 @@ Cela affiche les fichiers de `[source].paths`, le code source propre à votre pr
 
 ## Listes spécifiques aux outils
 
-Chaque outil (linter, formateur, analyseur, guard) a son propre `excludes` optionnel qui s'ajoute à celui global. Différents outils traitent donc des ensembles de fichiers différents. Pour voir la vue d'un outil :
+Chaque outil (linter, formateur, analyseur, guard, duplicates) a son propre `excludes` optionnel qui s'ajoute à celui global. Différents outils traitent donc des ensembles de fichiers différents. Pour voir la vue d'un outil :
 
 ```sh
 mago list-files --command linter
@@ -67,7 +67,7 @@ Usage: mago list-files [OPTIONS]
 
 | Drapeau | Description |
 | :--- | :--- |
-| `--command <COMMAND>` | Applique les règles d'exclusion d'un outil. Valeurs : `linter`, `formatter`, `analyzer`, `guard`. |
+| `--command <COMMAND>` | Applique les règles d'exclusion d'un outil. Valeurs : `linter`, `formatter`, `analyzer`, `guard`, `duplicates`. |
 | `-0`, `--zero-terminate` | Termine les noms de fichier par NUL au lieu d'un saut de ligne. |
 | `-h`, `--help` | Affiche l'aide et quitte. |
 

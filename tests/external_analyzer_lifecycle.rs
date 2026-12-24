@@ -19,6 +19,7 @@ use mago_database::GlobSettings;
 use mago_database::file::File;
 use mago_database::file::FileId;
 use mago_database::file::FileType;
+use mago_duplicates::settings::Settings as DuplicatesSettings;
 use mago_extension::WorkerCommand;
 use mago_extension::WorkerPool;
 use mago_extension::WorkerPoolOptions;
@@ -406,6 +407,7 @@ fn orchestrator_loads_initialization_stubs_into_the_source_database() {
         analyzer_settings: Settings::new(PHPVersion::PHP85),
         linter_settings: LinterSettings::default(),
         guard_settings: GuardSettings::default(),
+        duplicates_settings: DuplicatesSettings::default(),
         formatter_settings: FormatSettings::default(),
         disable_default_analyzer_plugins: false,
         analyzer_plugins: vec![],

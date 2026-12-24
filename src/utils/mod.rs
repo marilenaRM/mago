@@ -98,6 +98,7 @@ pub(crate) fn create_orchestrator<'a>(
         analyzer_settings: configuration.analyzer.to_settings(configuration.php_version, color_choice, enable_diff),
         linter_settings,
         guard_settings: configuration.guard.settings.clone(),
+        duplicates_settings: configuration.duplicates.settings,
         formatter_settings: configuration.formatter.settings,
         disable_default_analyzer_plugins: configuration.analyzer.disable_default_plugins,
         analyzer_plugins: configuration.analyzer.plugins.clone(),

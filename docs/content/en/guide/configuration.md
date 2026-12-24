@@ -382,6 +382,7 @@ Each tool has its own reference page covering its options:
 - [Formatter](/tools/formatter/configuration-reference/)
 - [Analyzer](/tools/analyzer/configuration-reference/)
 - [Guard](/tools/guard/configuration-reference/)
+- [Duplicated code](/tools/duplicates/)
 
 ## Inspecting the merged configuration
 

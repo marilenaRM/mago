@@ -20,6 +20,10 @@ A curated catalogue of rules covering correctness, consistency, clarity, redunda
 
 A static analysis engine that catches type errors and logic bugs before runtime. Compatible with Psalm and PHPStan annotations, with support for generics, conditional types, and flow narrowing.
 
+## [Duplicated code](/tools/duplicates/)
+
+`mago duplicates` finds code that a project holds more than once, whatever its comments and formatting. It takes the same limits as phpcpd.
+
 ## [Architectural guard](/tools/guard/overview/)
 
 Enforces dependency rules and structural conventions. Useful when you want to forbid certain `use` paths, codify layer boundaries, or assert that code in one part of the project never imports code from another.
